@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunal Panchal</title>
+<meta name="description" content="Finance student at NC State. My experience, projects and college, in one scroll.">
+<meta property="og:title" content="Kunal Panchal">
+<meta property="og:description" content="Finance student at NC State. My experience, projects and college, in one scroll.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kunalpanc.github.io/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Martian+Mono:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: one dark editor world. File tabs as nav, syntax colors carry meaning. */
+:root{color-scheme:dark;--bg:#090c15;--panel:#101524;--line:#222b45;--ink:#e8ecf8;--mut:#93a0c0;--cyan:#56e1d2;--vio:#a78bfa;--amb:#ffc56b;--pink:#ff7a9c;
+--disp:"Martian Mono",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,monospace;--body:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--cyan)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#2a345544 1px,transparent 1px);background-size:26px 26px}
+#glow::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,75%) var(--my,15%),#a78bfa1f,transparent 70%)}
+header{position:sticky;top:0;z-index:20;background:#090c15e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:54px}
+.logo{font:800 14px var(--disp);color:var(--ink);text-decoration:none}
+.logo b{color:var(--cyan)}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav a{font:500 12.5px var(--mono);color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:7px;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink);background:var(--panel)}
+nav a.on{box-shadow:inset 0 -2px var(--cyan)}
+.kbd{font:500 12px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--cyan),var(--vio),var(--pink))}
+main,footer{position:relative;z-index:1}
+</style>
+<div id="glow" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>~/</b>kp</a>
+    <nav aria-label="Sections">
+      <a href="#about">about.md</a><a href="#work">experience.log</a><a href="#built">projects/</a><a href="#school">school.json</a><a href="#contact">contact.sh</a>
+    </nav>
+    <button class="kbd" id="openPal" type="button" aria-label="Open command menu">⌘K</button>
+  </div>
+  <div id="prog"></div>
+</header>
+<main id="top">
+
+<style>
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:56px}
+.hero>*{min-width:0}
+.status{display:inline-flex;gap:8px;align-items:center;font:500 12.5px var(--mono);border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 12px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #56e1d222}}
+h1{font:800 clamp(2.3rem,7.2vw,4.6rem)/1.08 var(--disp);letter-spacing:-.04em;margin:22px 0 18px}
+h1 span{display:block;background:linear-gradient(90deg,var(--cyan),var(--vio),var(--pink),var(--cyan));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 9s linear infinite}
+@keyframes slide{to{background-position:300%}}
+.role{font:500 15px var(--mono);min-height:52px;color:var(--mut)}
+.role em{font-style:normal;color:var(--amb)}
+.cur{display:inline-block;width:8px;height:1.1em;background:var(--cyan);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:700 13px var(--mono);text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:11px 16px;border-radius:10px;cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.main{background:var(--cyan);border-color:var(--cyan);color:#06100f}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px #a78bfa55}
+.win header{position:static;display:flex;gap:6px;align-items:center;padding:10px 14px;background:#0c101c;backdrop-filter:none}
+.win header i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.win header span{font:400 12px var(--mono);color:var(--mut);margin-left:8px}
+pre{font:400 13px/1.9 var(--mono);padding:16px;overflow-x:auto}
+.k{color:var(--vio)}.s{color:var(--cyan)}.n{color:var(--amb)}.c{color:#6b789b}.p{color:var(--pink)}
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;font:500 13px var(--mono);color:var(--mut);padding:11px 0;background:#0c101c}
+.ticker div{display:inline-block;animation:tick 34s linear infinite}
+.ticker span{margin:0 22px}.ticker span::before{content:"▸ ";color:var(--cyan)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding-top:40px}}
+</style>
+<section class="wrap hero">
+  <div>
+    <p class="status"><i></i>Incoming intern, City National Bank, Summer 2027</p>
+    <h1>Kunal<span>Panchal</span></h1>
+    <p class="role">&gt; <em id="typed">finance student who likes to build things</em><span class="cur"></span></p>
+    <div class="btns">
+      <a class="btn main" href="#built">See what I built</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+  </div>
+  <div class="win">
+    <header><i></i><i></i><i></i><span>kunal.ts</span></header>
+<pre><span class="k">const</span> kunal = {
+  from:    <span class="s">"Durham, NC"</span>,
+  school:  <span class="s">"NC State, Poole College"</span>,
+  major:   <span class="s">"Finance"</span>,
+  grad:    <span class="n">2028</span>,
+  next:    <span class="s">"CRE credit in Los Angeles"</span>,
+  builds:  [<span class="s">"Plat"</span>, <span class="s">"DCF Terminal"</span>,
+            <span class="s">"Money Wrapped"</span>],
+  offDuty: [<span class="s">"hoops"</span>, <span class="s">"golf"</span>, <span class="s">"music"</span>],
+};</pre>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div id="tick"><span>financial modeling</span><span>commercial real estate</span><span>equity research</span><span>M&amp;A</span><span>DCF valuation</span><span>Python</span><span>JavaScript</span><span>Excel</span><span>Bloomberg Terminal</span></div></div>
+
+<style>
+section.sec{padding-top:88px}
+.sec h2{font:800 clamp(1.5rem,4vw,2.1rem)/1.25 var(--disp);letter-spacing:-.03em;margin-bottom:8px;text-wrap:balance}
+.tag{font:500 12.5px var(--mono);color:var(--cyan);margin-bottom:8px}
+.sub{color:var(--mut);max-width:62ch;margin-bottom:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.in{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.about>*{min-width:0}
+.about p{margin-bottom:14px;max-width:62ch;font-size:17px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.stats div{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.stats b{display:block;font:800 1.55rem var(--disp);color:var(--amb)}
+.stats small{color:var(--mut);font-size:13px;line-height:1.4;display:block}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap sec" id="about">
+  <p class="tag">about.md</p>
+  <h2>Started with leases. Now I underwrite and ship.</h2>
+  <div class="about">
+    <div data-rise>
+      <p>I grew up in Durham. At 16 my dad gave me real responsibility for our family's rental properties: lease renewals, tenants, budgets and repairs. That is where finance stopped being a textbook thing for me.</p>
+      <p>Since then I have worked across real estate, banking and equity research. The question I like most is simple: can this borrower pay the loan back?</p>
+      <p>I also like building. When I want a tool that does not exist yet, I try to make it.</p>
+    </div>
+    <div class="stats" data-rise>
+      <div><b data-count="5">5</b><small>years running family rental operations</small></div>
+      <div><b data-count="96" data-suf="%">96%</b><small>occupancy on those properties</small></div>
+      <div><b data-count="400" data-suf="+">400+</b><small>potential acquirers contacted on M&amp;A mandates</small></div>
+      <div><b data-count="3">3</b><small>projects built</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:500 12.5px var(--mono);background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--mut)}
+.filters button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#100a22}
+.log{list-style:none;position:relative;padding-left:28px}
+.log::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--vio),var(--pink))}
+.log li{position:relative;margin-bottom:14px}
+.log li::before{content:"";position:absolute;left:-28px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--cyan))}
+.log li[data-t=real]{--c:var(--amb)}.log li[data-t=bank]{--c:var(--cyan)}.log li[data-t=res]{--c:var(--vio)}
+.log .card{transition:transform .2s,border-color .2s}
+.log .card:hover{transform:translateX(5px);border-color:var(--c)}
+.meta{font:400 12px var(--mono);color:var(--mut)}
+.meta b{color:var(--c);font-weight:500}
+.log h3{font:600 17px/1.4 var(--body);margin:4px 0}
+.log p{color:#c3cbe3;font-size:15px}
+</style>
+<section class="wrap sec" id="work">
+  <p class="tag">experience.log</p>
+  <h2>git log --experience</h2>
+  <p class="sub">Newest first. Pick a branch to filter.</p>
+  <div class="filters" role="group" aria-label="Filter experience">
+    <button type="button" data-f="all" aria-pressed="true">all</button>
+    <button type="button" data-f="bank" aria-pressed="false">banking</button>
+    <button type="button" data-f="real" aria-pressed="false">real estate</button>
+    <button type="button" data-f="res" aria-pressed="false">research</button>
+  </div>
+  <ul class="log">
+    <li data-t="real" data-rise><div class="card"><p class="meta"><b>HEAD → next</b> · Jun to Aug 2027 · Los Angeles</p><h3>Credit Solutions Intern, City National Bank (RBC)</h3><p>Incoming, on the commercial real estate credit side.</p></div></li>
+    <li data-t="bank" data-rise><div class="card"><p class="meta"><b>a7f3c1</b> · Aug to Dec 2026 · Remote</p><h3>Investment Banking Fall Intern, SellSide Group</h3><p>1 of 90 picked from 10,500+ applicants. Built buyer lists and ran outreach for 3 live mandates, sized target markets in Grata and did research for a client memo.</p></div></li>
+    <li data-t="bank" data-rise><div class="card"><p class="meta"><b>4be90d</b> · Jun to Aug 2026 · Remote</p><h3>Investment Banking Summer Intern, AugCap</h3><p>Built a ten year DCF with bear, base and bull cases. Caught a $3.0M net income gap by checking source financials against reported numbers.</p></div></li>
+    <li data-t="res" data-rise><div class="card"><p class="meta"><b>9c21aa</b> · Jun to Aug 2026 · Remote</p><h3>Equity Research Summer Analyst, Stanton Research Group</h3><p>1 of 3 from 400+ applicants. Built a three statement model for Huntington Bancshares covering FY2025 to FY2030.</p></div></li>
+    <li data-t="res" data-rise><div class="card"><p class="meta"><b>e58b02</b> · May to Aug 2026 · Remote</p><h3>Equity Research Summer Analyst, Atlantis Capital Research</h3><p>Wrote a research article on MAA, a Sun Belt apartment REIT, checked against SEC filings. My take: a supply story, not a demand story.</p></div></li>
+    <li data-t="real" data-rise><div class="card"><p class="meta"><b>2d7f44</b> · May to Jul 2026 · Remote</p><h3>Real Estate Private Equity Intern, Project Destined</h3><p>1 of 150 from 2,000+ applicants. Built ten year pro forma models and pitched deals to industry executives.</p></div></li>
+    <li data-t="real" data-rise><div class="card"><p class="meta"><b>init</b> · May 2021 to 2026 · Durham</p><h3>Operations Manager, Family Property Management</h3><p>Ran a three property residential portfolio. Held 96% occupancy and cut cost per unit 8% year over year.</p></div></li>
+  </ul>
+</section>
+
+<style>
+.projs{display:grid;gap:22px}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.proj>*{min-width:0}
+.proj h3{font:800 1.25rem var(--disp);margin-bottom:10px}
+.proj p{color:#c3cbe3;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips span{font:400 12px var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mut)}
+.demo{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:220px}
+#map{display:block;width:100%;height:220px}
+.demo table{width:100%;border-collapse:collapse;font:500 13px var(--mono);font-variant-numeric:tabular-nums;text-align:center}
+.demo td,.demo th{padding:8px 4px;border:1px solid var(--line)}
+.demo th{color:var(--mut);font-weight:400}
+.demo label{display:flex;gap:10px;align-items:center;font:400 12px var(--mono);color:var(--mut);margin-bottom:10px}
+.demo input{flex:1;min-width:0;accent-color:var(--cyan)}
+.note{font:400 11.5px var(--mono);color:var(--mut);margin-top:8px}
+.story{display:grid;place-content:center;text-align:center;height:220px;border-radius:10px;cursor:pointer;border:0;width:100%;background:linear-gradient(140deg,#4c2a9e,#a02f6b);transition:transform .2s}
+.story:hover{transform:scale(1.02)}
+.story b{font:800 1.9rem var(--disp);display:block;margin:6px 0}
+.story small{font:400 12px var(--mono)}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap sec" id="built">
+  <p class="tag">projects/</p>
+  <h2>Stuff I built</h2>
+  <p class="sub">Small products I made to learn and to solve real problems.</p>
+  <div class="projs">
+    <article class="card proj" data-rise>
+      <div>
+        <h3>Plat</h3>
+        <p>A free map of every open rezoning request in Raleigh and Durham, refreshed from official city data each morning, with zoning codes explained in plain English.</p>
+        <div class="chips"><span>Python</span><span>JavaScript</span><span>ArcGIS data</span><span>GitHub Actions</span></div>
+        <a class="btn" href="https://kunalpanc.github.io/rezoning-map" target="_blank" rel="noopener">Open Plat ↗</a>
+      </div>
+      <div class="demo"><canvas id="map" role="img" aria-label="Decorative animation of pins on a street grid"></canvas><p class="note">Just for looks. The real map is one click away.</p></div>
+    </article>
+    <article class="card proj" data-rise>
+      <div>
+        <h3>DCF Valuation Terminal</h3>
+        <p>A valuation tool that runs in your browser. Change the assumptions, watch the sensitivity table move and export the result as a PDF.</p>
+        <div class="chips"><span>DCF</span><span>live sensitivity</span><span>PDF export</span></div>
+        <a class="btn" href="https://dcf-calculator.lovable.app" target="_blank" rel="noopener">Try the terminal ↗</a>
+      </div>
+      <div class="demo">
+        <label for="gr">growth <input type="range" id="gr" min="0" max="20" value="8"><output id="grv">8%</output></label>
+        <table id="sens" aria-label="Sample enterprise values"></table>
+        <p class="note">Mini demo with sample numbers: $100M starting cash flow, five years.</p>
+      </div>
+    </article>
+    <article class="card proj" data-rise>
+      <div>
+        <h3>Money Wrapped</h3>
+        <p>A free year in review that shows where every dollar went in 2026. No login, and your data never leaves your phone.</p>
+        <div class="chips"><span>web app</span><span>2026 recap</span><span>no login</span></div>
+        <a class="btn" href="https://money-wrapped-puce.vercel.app/" target="_blank" rel="noopener">Open Money Wrapped ↗</a>
+      </div>
+      <div class="demo"><button type="button" class="story" id="story"><small>sample slide · tap</small><b>47</b><span>coffee runs this year</span></button></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.schools{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.schools>*{min-width:0}
+.schools pre{white-space:pre-wrap;padding:0;font-size:12.5px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.more h3{font:700 13px var(--mono);color:var(--amb);margin-bottom:8px}
+.more p{color:#c3cbe3;font-size:15px}
+@media(max-width:700px){.schools{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap sec" id="school">
+  <p class="tag">school.json</p>
+  <h2>College</h2>
+  <p class="sub">Two campuses, one direction.</p>
+  <div class="schools">
+    <div class="card" data-rise>
+<pre>{
+  <span class="p">"school"</span>: <span class="s">"NC State, Poole College"</span>,
+  <span class="p">"degree"</span>: <span class="s">"BSBA, Finance"</span>,
+  <span class="p">"starts"</span>: <span class="s">"Spring 2027"</span>,
+  <span class="p">"graduates"</span>: <span class="s">"May 2028"</span>
+}</pre>
+    </div>
+    <div class="card" data-rise>
+<pre>{
+  <span class="p">"school"</span>: <span class="s">"UNC Charlotte"</span>,
+  <span class="p">"studied"</span>: <span class="s">"Economics, Business Admin"</span>,
+  <span class="p">"years"</span>: <span class="s">"2024 to 2026"</span>,
+  <span class="p">"gpa"</span>: <span class="n">3.50</span>,
+  <span class="p">"honors"</span>: [<span class="s">"Chancellor's List, Spring and Fall 2026"</span>,
+             <span class="s">"Dean's List, Spring 2025"</span>]
+}</pre>
+    </div>
+  </div>
+  <div class="more">
+    <div class="card" data-rise><h3>// clubs</h3><p>Commercial Real Estate Society, Charlotte Finance Society, Future Leaders of Accounting.</p></div>
+    <div class="card" data-rise><h3>// programs</h3><p>SEO Career's Edge, McKinsey.org Forward, Grata Private Equity Scholar.</p></div>
+    <div class="card" data-rise><h3>// certifications</h3><p>Wharton Online Finance and Quantitative Modeling, Wall Street Prep, Bloomberg, Forage CBRE.</p></div>
+    <div class="card" data-rise><h3>// off the clock</h3><p>Basketball, golf, music and time with family and friends.</p></div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.contact>*{min-width:0}
+.mail{font:500 14px var(--mono);margin:16px 0 0;overflow-wrap:anywhere}
+#out{font:400 13px/1.7 var(--mono);height:220px;overflow-y:auto;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+#term{display:flex;gap:8px;border-top:1px solid var(--line);padding:10px 16px;font:400 13px var(--mono)}
+#cmd{flex:1;min-width:0;background:transparent;border:0}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.quick button{font:400 12px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap sec" id="contact">
+  <p class="tag">contact.sh</p>
+  <h2>Let's talk</h2>
+  <div class="contact">
+    <div data-rise>
+      <p class="sub">Recruiting, real estate, something you're building, or a round of golf. Say hi.</p>
+      <div class="btns">
+        <a class="btn main" href="mailto:kunalpanchal1205@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/kunalpanchal-economics" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/kunalpanc" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="btn" type="button" id="copy">Copy email</button>
+      </div>
+      <p class="mail">kunalpanchal1205@gmail.com</p>
+    </div>
+    <div class="win" data-rise>
+      <header><i></i><i></i><i></i><span>try me</span></header>
+      <div id="out" aria-live="polite">Type a command or tap one below. Start with <span class="s">help</span>.
+</div>
+      <form id="term"><label for="cmd" class="s">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form>
+      <div class="quick"><button type="button">whoami</button><button type="button">projects</button><button type="button">hire</button><button type="button">golf</button><button type="button">clear</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{margin-top:88px;border-top:1px solid var(--line);padding:26px 0 90px;font:400 12.5px var(--mono);color:var(--mut)}
+#up{position:fixed;right:18px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--cyan);background:var(--panel);cursor:pointer;font-size:20px;transform:translateY(90px);visibility:hidden;transition:transform .3s,visibility .3s}
+#up.show{transform:none;visibility:visible}
+#pal{position:fixed;inset:0;z-index:40;background:#05070dcc;display:none;justify-content:center;align-items:flex-start;padding:14vh 16px}
+#pal.open{display:flex}
+#pal div{width:min(420px,100%);background:var(--panel);border:1px solid var(--vio);border-radius:14px;padding:8px}
+#pal p{font:400 12px var(--mono);color:var(--mut);padding:8px 10px}
+#pal a{display:block;font:500 14px var(--mono);color:var(--ink);text-decoration:none;padding:10px;border-radius:8px}
+#pal a:hover,#pal a:focus{background:var(--line)}
+</style>
+<footer><div class="wrap">Kunal Panchal · Durham, NC · <span class="c">// thanks for scrolling</span></div></footer>
+<button id="up" type="button" aria-label="Back to top">↑</button>
+<div id="pal" role="dialog" aria-modal="true" aria-label="Command menu"><div>
+  <p>Jump to (Esc closes)</p>
+  <a href="#top">Top</a><a href="#about">About</a><a href="#work">Experience</a><a href="#built">Projects</a><a href="#school">College</a><a href="#contact">Contact</a>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+addEventListener('pointermove',e=>{const g=$('#glow').style;g.setProperty('--mx',e.clientX+'px');g.setProperty('--my',e.clientY+'px')});
+
+const links=$$('nav a');
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $('#prog').style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+  $('#up').classList.toggle('show',scrollY>500);
+  let cur='';links.forEach(a=>{if($(a.hash).getBoundingClientRect().top<160)cur=a.hash});
+  if(max>0&&scrollY>=max-4)cur='#contact';
+  links.forEach(a=>a.classList.toggle('on',a.hash===cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
+
+$('#tick').innerHTML+=$('#tick').innerHTML;
+
+const roles=['finance student who likes to build things','incoming CRE credit intern','founder of Plat','asking: can this borrower pay it back?'];
+if(!still){
+  let r=0,i=roles[0].length,dir=-1;
+  (function type(){
+    i+=dir;$('#typed').textContent=roles[r].slice(0,i);
+    let wait=dir>0?55:25;
+    if(i===roles[r].length){dir=-1;wait=2200}
+    else if(i===0){dir=1;r=(r+1)%roles.length;wait=300}
+    setTimeout(type,wait);
+  })();
+}
+
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    io.unobserve(e.target);
+    if(e.boundingClientRect.top>innerHeight*.4)e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(b=>{
+      if(still)return;
+      const n=+b.dataset.count,suf=b.dataset.suf||'';let t0;
+      requestAnimationFrame(function step(t){t0??=t;const p=Math.min((t-t0)/900,1);b.textContent=Math.round(n*p)+suf;if(p<1)requestAnimationFrame(step)});
+    });
+  }),{threshold:.15});
+  $$('[data-rise]').forEach(el=>{el.addEventListener('animationend',()=>el.classList.remove('in'));io.observe(el)});
+}
+
+$$('.filters button').forEach(b=>b.onclick=()=>{
+  $$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('.log li').forEach(li=>li.hidden=b.dataset.f!=='all'&&li.dataset.t!==b.dataset.f);
+  onScroll();
+});
+
+function sens(){
+  const g=$('#gr').value/100,ws=[.09,.10,.11],ts=[.02,.025,.03];
+  $('#grv').textContent=$('#gr').value+'%';
+  const ev=(w,t)=>{let f=100,pv=0;for(let y=1;y<=5;y++){f*=1+g;pv+=f/(1+w)**y}return pv+f*(1+t)/(w-t)/(1+w)**5};
+  const all=ws.flatMap(w=>ts.map(t=>ev(w,t))),lo=Math.min(...all),hi=Math.max(...all);
+  $('#sens').innerHTML='<tr><th>WACC \\ g</th>'+ts.map(t=>'<th>'+(t*100).toFixed(1)+'%</th>').join('')+'</tr>'+
+    ws.map(w=>'<tr><th>'+(w*100).toFixed(0)+'%</th>'+ts.map(t=>{const v=ev(w,t),k=(v-lo)/(hi-lo);
+      return '<td style="background:hsl('+(350+k*175)%360+' 60% 45% / .28)">$'+Math.round(v).toLocaleString('en-US')+'M</td>'}).join('')+'</tr>').join('');
+}
+$('#gr').oninput=sens;
+window.claude?.hot?.snapshot(()=>({g:$('#gr').value}));
+const boot=d=>{if(d?.g!=null)$('#gr').value=d.g;sens()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+
+const slides=[['47','coffee runs this year'],['2 AM','your favorite time to order food'],['$38','on apps you forgot about'],['FRI','your biggest spending day']];
+let si=0;$('#story').onclick=()=>{si=(si+1)%slides.length;$('#story b').textContent=slides[si][0];$('#story span').textContent=slides[si][1]};
+
+(function map(){
+  const c=$('#map'),x=c.getContext('2d');let W,H,seen=true;
+  const pins=Array.from({length:14},(_,i)=>({a:(i*.618+.07)%1,b:(i*.377+.13)%1,o:i*.7}));
+  function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  function draw(t){
+    x.clearRect(0,0,W,H);x.strokeStyle='#222b45';x.lineWidth=1;
+    for(let i=1;i<9;i++){x.beginPath();x.moveTo(i*W/9,0);x.lineTo(i*W/9-30,H);x.stroke()}
+    for(let j=1;j<6;j++){x.beginPath();x.moveTo(0,j*H/6);x.lineTo(W,j*H/6+14);x.stroke()}
+    x.strokeStyle='#a78bfa';x.lineWidth=3;x.beginPath();x.moveTo(0,H*.8);x.bezierCurveTo(W*.3,H*.2,W*.6,H*.9,W,H*.25);x.stroke();
+    pins.forEach((p,i)=>{const px=14+p.a*(W-28),py=14+p.b*(H-28),col=i%3?'#56e1d2':'#ffc56b',ring=((t/900+p.o)%2)/2;
+      x.fillStyle=col;x.beginPath();x.arc(px,py,4.5,0,7);x.fill();
+      x.globalAlpha=1-ring;x.strokeStyle=col;x.lineWidth=1.5;x.beginPath();x.arc(px,py,4.5+ring*14,0,7);x.stroke();x.globalAlpha=1});
+  }
+  size();draw(600);
+  addEventListener('resize',()=>{size();draw(600)});
+  if(still)return;
+  if('IntersectionObserver'in window)new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(c);
+  requestAnimationFrame(function loop(t){if(seen)draw(t);requestAnimationFrame(loop)});
+})();
+
+$('#copy').onclick=async()=>{
+  const b=$('#copy');
+  try{await navigator.clipboard.writeText('kunalpanchal1205@gmail.com');b.textContent='Copied ✓'}
+  catch{b.textContent='Select the address below'}
+  setTimeout(()=>b.textContent='Copy email',2000);
+};
+
+const cmds={
+  help:'whoami · skills · projects · school · contact · hire · golf · clear',
+  whoami:'Kunal Panchal. Finance at NC State. Durham raised. Likes real estate and building things.',
+  skills:'Financial modeling, Excel, PowerPoint, Bloomberg Terminal, market research.',
+  projects:'Plat · DCF Valuation Terminal · Money Wrapped',
+  school:'NC State (Poole), class of 2028. Before that, UNC Charlotte.',
+  contact:'kunalpanchal1205@gmail.com\nlinkedin.com/in/kunalpanchal-economics',
+  hire:'Summer 2027 is taken by City National Bank. Still happy to meet you.',
+  golf:'Fore! ⛳  Tee times accepted by email.'
+};
+function run(v){
+  const k=v.trim().toLowerCase(),o=$('#out');if(!k)return;
+  if(k==='clear'){o.textContent='';return}
+  const q=document.createElement('div'),a=document.createElement('div');
+  q.className='s';q.textContent='$ '+v;
+  a.textContent=Object.hasOwn(cmds,k)?cmds[k]:'command not found: '+k+'. Try help.';
+  o.append(q,a);o.scrollTop=o.scrollHeight;
+}
+$('#term').onsubmit=e=>{e.preventDefault();run($('#cmd').value);$('#cmd').value=''};
+$$('.quick button').forEach(b=>b.onclick=()=>run(b.textContent));
+
+const pal=$('#pal');let last;
+function openPal(on){
+  if(on){last=document.activeElement;pal.classList.add('open');pal.querySelector('a').focus()}
+  else{pal.classList.remove('open');last?.focus({preventScroll:true})}
+}
+$('#openPal').onclick=()=>openPal(true);
+pal.onclick=e=>{if(e.target===pal||e.target.tagName==='A')openPal(false)};
+addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal(!pal.classList.contains('open'))}
+  else if(e.key==='Escape'&&pal.classList.contains('open'))openPal(false);
+});
+</script>
+</body>
+</html>
